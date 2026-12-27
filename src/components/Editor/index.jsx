@@ -1,4 +1,4 @@
-import { For, onCleanup, onMount } from "solid-js"
+import { For, onSettled } from "solid-js"
 import { VoiceContext, voiceInstance } from "./context/VoiceContext.jsx"
 import { Header } from "./Header/index.jsx"
 import { Operator, Operators } from "./Operators/index.jsx"
@@ -31,7 +31,7 @@ export function Footer() {
  * @returns {import("solid-js").JSX.Element}
  */
 export function Editor() {
-  onMount(() => {
+  onSettled(() => {
     const handleBeforeUnload = (e) => {
       if (voiceInstance.hasUnsavedChanges[0]()) {
         e.preventDefault()
@@ -42,13 +42,13 @@ export function Editor() {
 
     window.addEventListener("beforeunload", handleBeforeUnload)
 
-    onCleanup(() => {
+    return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload)
-    })
+    }
   })
 
   return (
-    <VoiceContext.Provider value={voiceInstance}>
+    <VoiceContext value={voiceInstance}>
       <div class="editor">
         <Header />
         <Sidebar />
@@ -57,6 +57,6 @@ export function Editor() {
         </Operators>
         <Footer />
       </div>
-    </VoiceContext.Provider>
+    </VoiceContext>
   )
 }

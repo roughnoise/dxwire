@@ -1,5 +1,5 @@
 import { createMIDIDeviceManager } from "midiwire"
-import { createContext, createEffect, createSignal, useContext } from "solid-js"
+import { createContext, createSignal, onSettled, useContext } from "solid-js"
 
 const MIDIContext = createContext(null)
 
@@ -15,7 +15,7 @@ export function MIDIContextProvider(props) {
   const [outputStatus, setOutputStatus] = createSignal("")
   const [inputStatus, setInputStatus] = createSignal("")
 
-  createEffect(() => {
+  onSettled(() => {
     let isMounted = true
 
     async function initMIDI() {
@@ -105,7 +105,7 @@ export function MIDIContextProvider(props) {
     hasInputDevice,
   }
 
-  return <MIDIContext.Provider value={value}>{props.children}</MIDIContext.Provider>
+  return <MIDIContext value={value}>{props.children}</MIDIContext>
 }
 
 /**

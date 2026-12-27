@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library"
-import { createSignal } from "solid-js"
+import { createSignal, flush } from "solid-js"
 import { describe, expect, it, vi } from "vitest"
 import { ToggleSwitch } from "./index"
 
@@ -41,6 +41,7 @@ describe("ToggleSwitch", () => {
       expect(indicator).not.toHaveClass("on")
 
       setValue(true)
+      flush()
       expect(indicator).toHaveClass("on")
     })
   })
@@ -68,6 +69,7 @@ describe("ToggleSwitch", () => {
       expect(indicators[1]).not.toHaveClass("on")
 
       setValue(true)
+      flush()
       // When value is true, right indicator (option2) should be "on"
       expect(indicators[0]).not.toHaveClass("on")
       expect(indicators[1]).toHaveClass("on")
@@ -148,12 +150,15 @@ describe("ToggleSwitch", () => {
       expect(screen.getByRole("switch")).toHaveClass("toggle-sm")
 
       setSize("md")
+      flush()
       expect(screen.getByRole("switch")).toHaveClass("toggle-md")
 
       setSize("lg")
+      flush()
       expect(screen.getByRole("switch")).toHaveClass("toggle-lg")
 
       setSize("xl")
+      flush()
       expect(screen.getByRole("switch")).toHaveClass("toggle-xl")
     })
 

@@ -28,9 +28,9 @@ describe("General", () => {
   it("renders all knobs", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("Algo knob")).toBeInTheDocument()
@@ -41,9 +41,9 @@ describe("General", () => {
   it("renders knob titles", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText("Algo")).toBeInTheDocument()
@@ -54,9 +54,9 @@ describe("General", () => {
   it("displays correct initial values", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("Algo knob")).toBeInTheDocument()
@@ -67,9 +67,9 @@ describe("General", () => {
   it("has correct CSS class for container", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".feedback-section")).toBeInTheDocument()
@@ -78,9 +78,9 @@ describe("General", () => {
   it("has correct CSS class for knobs container", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".feedback-knobs")).toBeInTheDocument()
@@ -89,9 +89,9 @@ describe("General", () => {
   it("updates algorithm value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -105,9 +105,9 @@ describe("General", () => {
   it("updates feedback value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -121,9 +121,9 @@ describe("General", () => {
   it("updates transpose value with offset when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -139,9 +139,9 @@ describe("General", () => {
   it("respects algorithm min/max range", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -157,9 +157,9 @@ describe("General", () => {
   it("respects feedback min/max range", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <General />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")

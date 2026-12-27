@@ -35,9 +35,9 @@ describe("LFO", () => {
   it("renders WaveSelect", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("Wave")).toBeInTheDocument()
@@ -46,9 +46,9 @@ describe("LFO", () => {
   it("renders all knobs", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("Speed knob")).toBeInTheDocument()
@@ -61,9 +61,9 @@ describe("LFO", () => {
   it("renders all toggle switches", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("LFO Key Sync toggle")).toBeInTheDocument()
@@ -73,9 +73,9 @@ describe("LFO", () => {
   it("displays correct initial values", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("Speed knob")).toBeInTheDocument()
@@ -85,9 +85,9 @@ describe("LFO", () => {
   it("has correct CSS classes for sections", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".lfo-section")).toBeInTheDocument()
@@ -100,9 +100,9 @@ describe("LFO", () => {
   it("updates wave value when changed", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const waveSelectDisplay = document.querySelector(".wave-select-display")
@@ -117,9 +117,9 @@ describe("LFO", () => {
   it("updates keySync value when toggle is clicked", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const keySyncSection = screen.getByText("LFO Key Sync").closest(".toggle-container")
@@ -132,9 +132,9 @@ describe("LFO", () => {
   it("updates oscSync value when toggle is clicked", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const oscSyncSection = screen.getByText("OSC Key Sync").closest(".toggle-container")
@@ -147,9 +147,9 @@ describe("LFO", () => {
   it("updates speed value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -163,9 +163,9 @@ describe("LFO", () => {
   it("updates delay value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -179,9 +179,9 @@ describe("LFO", () => {
   it("updates pmDepth value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -195,9 +195,9 @@ describe("LFO", () => {
   it("updates amDepth value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -211,9 +211,9 @@ describe("LFO", () => {
   it("updates pmSens value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -227,9 +227,9 @@ describe("LFO", () => {
   it("respects pmSens max range", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <LFO />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")

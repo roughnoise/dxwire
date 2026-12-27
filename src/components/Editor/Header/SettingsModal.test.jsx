@@ -30,9 +30,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText("Settings")).toBeInTheDocument()
@@ -42,9 +42,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText("Envelope Display")).toBeInTheDocument()
@@ -54,9 +54,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText("Input Controls")).toBeInTheDocument()
@@ -66,9 +66,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText(/Show ADSR visualization/)).toBeInTheDocument()
@@ -78,9 +78,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText(/When enabled, envelope graphs display/)).toBeInTheDocument()
@@ -90,9 +90,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText(/Show value input fields on knobs and sliders/)).toBeInTheDocument()
@@ -102,9 +102,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByText(/When enabled, knobs and sliders display numeric input fields/)).toBeInTheDocument()
@@ -114,9 +114,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice({ showADSR: true, showValueInputs: true })
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const checkboxes = document.querySelectorAll('input[type="checkbox"]')
@@ -127,9 +127,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice({ showADSR: false, showValueInputs: true })
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const checkboxes = document.querySelectorAll('input[type="checkbox"]')
@@ -140,9 +140,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice({ showADSR: true, showValueInputs: true })
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const checkboxes = document.querySelectorAll('input[type="checkbox"]')
@@ -155,9 +155,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice({ showADSR: true, showValueInputs: true })
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const checkboxes = document.querySelectorAll('input[type="checkbox"]')
@@ -168,9 +168,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice({ showADSR: true, showValueInputs: false })
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const checkboxes = document.querySelectorAll('input[type="checkbox"]')
@@ -181,9 +181,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice({ showADSR: true, showValueInputs: true })
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const checkboxes = document.querySelectorAll('input[type="checkbox"]')
@@ -196,9 +196,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".modal-overlay")).toHaveAttribute("role", "dialog")
@@ -209,9 +209,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".modal-close")).toBeInTheDocument()
@@ -221,9 +221,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const closeButton = document.querySelector(".modal-close")
@@ -236,9 +236,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const overlay = document.querySelector(".modal-overlay")
@@ -251,9 +251,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const content = document.querySelector(".modal-content")
@@ -266,9 +266,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const overlay = document.querySelector(".modal-overlay")
@@ -281,9 +281,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const content = document.querySelector(".modal-content")
@@ -296,9 +296,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".modal-overlay")).toBeInTheDocument()
@@ -313,9 +313,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.body.style.overflow).toBe("hidden")
@@ -327,9 +327,9 @@ describe("SettingsModal", () => {
     const onClose = vi.fn()
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <SettingsModal onClose={onClose} />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     // Verify that the modal sets overflow to hidden when mounted

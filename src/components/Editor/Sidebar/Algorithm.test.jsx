@@ -27,9 +27,9 @@ describe("Algorithm", () => {
   it("renders operator numbers for algorithm 1", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     // Check operator numbers are in grid cells
@@ -43,9 +43,9 @@ describe("Algorithm", () => {
   it("renders operator numbers for algorithm 32", () => {
     const mockVoice = createMockVoice(32)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     for (let i = 1; i <= 6; i++) {
@@ -56,9 +56,9 @@ describe("Algorithm", () => {
   it("applies carrier class to carrier operators", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const carriers = document.querySelectorAll(".carrier")
@@ -68,9 +68,9 @@ describe("Algorithm", () => {
   it("applies modulator class to modulator operators", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const modulators = document.querySelectorAll(".modulator")
@@ -80,9 +80,9 @@ describe("Algorithm", () => {
   it("applies disabled class to disabled operators", () => {
     const mockVoice = createMockVoice(1, [false, true, true, true, true, true])
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const disabled = document.querySelectorAll(".disabled")
@@ -92,9 +92,9 @@ describe("Algorithm", () => {
   it("renders SVG connections overlay", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".connections-overlay")).toBeInTheDocument()
@@ -103,9 +103,9 @@ describe("Algorithm", () => {
   it("renders connection paths in SVG", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const paths = document.querySelectorAll(".connections-overlay path")
@@ -115,9 +115,9 @@ describe("Algorithm", () => {
   it("renders grid container", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".algo-container")).toBeInTheDocument()
@@ -127,9 +127,9 @@ describe("Algorithm", () => {
   it("has correct aria-label on SVG", () => {
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const svg = document.querySelector(".connections-overlay")
@@ -139,9 +139,9 @@ describe("Algorithm", () => {
   it("renders algorithm number", () => {
     const mockVoice = createMockVoice(17)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const algoNumber = document.querySelector(".algo-number")
@@ -152,16 +152,16 @@ describe("Algorithm", () => {
   it("renders different layouts for different algorithms", () => {
     const mockVoice1 = createMockVoice(1)
     const { container: container1 } = render(() => (
-      <VoiceContext.Provider value={mockVoice1}>
+      <VoiceContext value={mockVoice1}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const mockVoice32 = createMockVoice(32)
     const { container: container2 } = render(() => (
-      <VoiceContext.Provider value={mockVoice32}>
+      <VoiceContext value={mockVoice32}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     // Algorithm 1 and 32 have different layouts, so grid positions should differ
@@ -182,9 +182,9 @@ describe("Algorithm", () => {
     // Algorithm 1 has op 6 with feedback
     const mockVoice = createMockVoice(1)
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <Algorithm />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const paths = document.querySelectorAll(".connections-overlay path")

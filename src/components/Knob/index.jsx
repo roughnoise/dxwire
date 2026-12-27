@@ -71,10 +71,12 @@ export function Knob(props) {
   let keyRepeatRef = null
   let keyDirectionRef = 0
 
-  createEffect(() => {
-    props.value
-    setInputValue(null)
-  })
+  createEffect(
+    () => props.value,
+    () => {
+      setInputValue(null)
+    },
+  )
 
   const percentage = () => ((props.value - min()) / (max() - min())) * 100
   const rotation = () => (percentage() / 100) * rotationDegrees() - rotationDegrees() / 2
@@ -155,20 +157,23 @@ export function Knob(props) {
     setIsDragging(false)
   }
 
-  createEffect(() => {
-    if (isDragging()) {
+  createEffect(
+    () => isDragging(),
+    (dragging) => {
+      if (!dragging) return
+
       window.addEventListener("mousemove", handleMouseMove)
       window.addEventListener("mouseup", handleMouseUp)
       window.addEventListener("touchmove", handleTouchMove, { passive: false })
       window.addEventListener("touchend", handleTouchEnd)
-      onCleanup(() => {
+      return () => {
         window.removeEventListener("mousemove", handleMouseMove)
         window.removeEventListener("mouseup", handleMouseUp)
         window.removeEventListener("touchmove", handleTouchMove)
         window.removeEventListener("touchend", handleTouchEnd)
-      })
-    }
-  })
+      }
+    },
+  )
 
   const clearKeyRepeat = () => {
     if (keyRepeatRef) {
@@ -262,7 +267,7 @@ export function Knob(props) {
         aria-valuemin={min()}
         aria-valuemax={max()}
         aria-valuenow={props.value}
-        tabIndex={0}
+        tabindex={0}
       >
         <div class="knob-outer">
           <div class="knob-inner" style={{ transform: `rotate(${rotation()}deg)` }}>

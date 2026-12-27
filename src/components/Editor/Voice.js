@@ -659,6 +659,29 @@ export function createVoice() {
   }
 
   /**
+   * Loads a DX7 single-voice SysEx dump (.syx) into the editor.
+   * The imported voice is loaded as unsaved changes; it is only written to the
+   * bank when the user saves.
+   * @param {File} file - .syx dump file to load
+   * @returns {Promise<{isBank: boolean, voiceCount: number, fileType: string}>} Result info
+   * @throws {Error} If file type is unsupported or parsing fails
+   */
+  async function loadDumpFromFile(file) {
+    const ext = file.name.toLowerCase().split(".").pop()
+    if (ext !== "syx") {
+      throw new Error(`Unsupported file type: .${ext}. Use a .syx dump`)
+    }
+
+    const voice = await DX7Voice.fromFile(file)
+    const json = voice.toJSON()
+    if (!json.name || json.name === "(Empty)") {
+      json.name = file.name.replace(/\.[^/.]+$/, "").slice(0, 10) || "Loaded Voice"
+    }
+    loadFromJSON(json)
+    return { isBank: false, voiceCount: 1, fileType: "syx" }
+  }
+
+  /**
    * Deletes a bank by index.
    * @param {number} bankIndex - Index of bank to delete
    * @throws {Error} If trying to delete the last bank
@@ -807,6 +830,7 @@ export function createVoice() {
     toSysEx,
     downloadSyx,
     loadFromFile,
+    loadDumpFromFile,
     loadFromVoice,
     loadFromVoiceIndex,
     getBankVoiceNames,

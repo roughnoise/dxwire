@@ -28,6 +28,7 @@ DXWire is a browser-based editor for Yamaha DX7 and compatible synthesizer patch
 ### Bank Management
 - Load and save DX7 voice banks (32 voices per bank)
 - Import/Export SysEx files (.syx) compatible with hardware DX7
+- Import single-voice DX7 SysEx dumps (.syx) into the editor
 - Import/Export JSON format for easy sharing and version control
 - Copy, rename, and initialize individual voices
 - Manage multiple banks simultaneously
@@ -79,8 +80,8 @@ The built files will be in the `dist/` directory.
 
 ### Loading Voices
 
-1. **From SysEx files**: Click Import in the header and select a `.syx` file containing DX7 voices
-2. **From JSON files**: Import `.json` files exported from DXWire
+1. **From bank files**: Click Import → Import Bank... and select a `.syx` or `.json` file containing DX7 voices
+2. **From single-voice SysEx dumps**: Click Import → Import .syx Dump... to load a single voice into the editor (save to a slot to keep it)
 3. **From hardware**: Connect your DX7 via MIDI and use the MIDI controls
 
 ### Editing Voices

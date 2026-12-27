@@ -67,6 +67,9 @@ export function HelpModal(props) {
           <UploadIcon size="sm" /> Import banks from .syx or .json files
         </li>
         <li>
+          <UploadIcon size="sm" /> Import single-voice DX7 dumps (.syx) into the editor (save to a slot to keep changes)
+        </li>
+        <li>
           <DownloadIcon size="sm" /> Export banks as .syx or .json
         </li>
       </ul>

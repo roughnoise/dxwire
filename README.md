@@ -1,5 +1,8 @@
 # DXWire
 
+[![CI](https://github.com/roughnoise/dxwire/actions/workflows/ci.yml/badge.svg)](https://github.com/roughnoise/dxwire/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/roughnoise/dxwire/badge.svg?branch=master)](https://coveralls.io/github/roughnoise/dxwire?branch=master)
+
 A web-based patch editor and manager for the Yamaha DX7 and compatible synthesizers. Built with SolidJS and modern web technologies.
 
 ## Overview

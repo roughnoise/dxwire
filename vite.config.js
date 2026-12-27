@@ -9,13 +9,12 @@ export default defineConfig(({ mode }) => ({
 
   resolve: {
     alias: {
-      "@": resolve(__dirname, "./"),
+      "@": resolve(import.meta.dirname, "./"),
     },
   },
 
   build: {
     target: "es2023",
-    minify: "esbuild",
   },
 
   server: {

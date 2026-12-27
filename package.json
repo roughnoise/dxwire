@@ -9,14 +9,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alexferl/dxwire.git"
+    "url": "git+https://github.com/roughnoise/dxwire.git"
   },
   "author": "alexferl",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/alexferl/dxwire/issues"
+    "url": "https://github.com/roughnoise/dxwire/issues"
   },
-  "homepage": "https://github.com/alexferl/dxwire#readme",
+  "homepage": "https://github.com/roughnoise/dxwire#readme",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

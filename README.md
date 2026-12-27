@@ -52,7 +52,7 @@ DXWire is a browser-based editor for Yamaha DX7 and compatible synthesizer patch
 
 ```bash
 # Clone the repository
-git clone https://github.com/alexferl/dxwire.git
+git clone https://github.com/roughnoise/dxwire.git
 cd dxwire
 
 # Install dependencies
@@ -117,7 +117,7 @@ The built files will be in the `dist/` directory.
 
 ### Tech Stack
 
-- **[midiwire](https://github.com/alexferl/midiwire)** - MIDI device management and DX7 SysEx handling
+- **[midiwire](https://github.com/roughnoise/midiwire)** - MIDI device management and DX7 SysEx handling
 - **[SolidJS](https://www.solidjs.com/)** - Simple and performant reactivity for building user interfaces
 - **[Vite](https://vitejs.dev/)** - Next generation frontend tooling
 - **[Biome](https://biomejs.dev/)** - Fast linter and formatter

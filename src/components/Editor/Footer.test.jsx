@@ -22,7 +22,7 @@ describe("Footer", () => {
     render(() => <Footer />)
 
     const link = document.querySelector(".footer-link")
-    expect(link).toHaveAttribute("href", "https://github.com/alexferl/dxwire")
+    expect(link).toHaveAttribute("href", "https://github.com/roughnoise/dxwire")
   })
 
   it("opens link in new tab", () => {

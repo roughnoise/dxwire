@@ -31,7 +31,7 @@
   "dependencies": {
     "@solidjs/router": "0.15.4",
     "midiwire": "0.13.2",
-    "solid-js": "1.9.11"
+    "solid-js": "1.9.21"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
@@ -43,5 +43,10 @@
     "vite": "8.4.6",
     "vite-plugin-solid": "2.11.17",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "babel-plugin-jsx-dom-expressions": {
+      "parse5": "8.1.1"
+    }
   }
 }

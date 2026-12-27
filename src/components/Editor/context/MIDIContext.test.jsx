@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from "@solidjs/testing-library"
+import { createRoot } from "solid-js"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { MIDIContextProvider, useMIDI } from "./MIDIContext.jsx"
 
@@ -51,14 +52,15 @@ describe("MIDIContext", () => {
 
   it("throws error when useMIDI is used outside provider", () => {
     // Test that useMIDI throws when called outside provider
-    // We need to call it outside of any component render to avoid SolidJS rendering issues
     let thrownError = null
-    try {
-      // Call useMIDI directly - it should throw immediately
-      useMIDI()
-    } catch (err) {
-      thrownError = err
-    }
+    createRoot((dispose) => {
+      try {
+        useMIDI()
+      } catch (err) {
+        thrownError = err
+      }
+      dispose()
+    })
 
     expect(thrownError).not.toBeNull()
     expect(thrownError?.message).toBe("useMIDI must be used within MIDIContextProvider")

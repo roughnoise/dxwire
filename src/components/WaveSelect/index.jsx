@@ -1,4 +1,4 @@
-import { createSignal, For, onCleanup, onMount } from "solid-js"
+import { createSignal, For, onSettled } from "solid-js"
 import "./style.css"
 
 const Waveforms = {
@@ -66,8 +66,6 @@ const WAVE_OPTIONS = [
  * @param {string} [props.size="md"] - Size: "sm" | "md" | "lg" | "xl"
  */
 export function WaveSelect(props) {
-  const { onChange, description = "" } = props
-
   const [isOpen, setIsOpen] = createSignal(false)
   const [isHovered, setIsHovered] = createSignal(false)
   /** @type {HTMLElement | undefined} */
@@ -82,28 +80,28 @@ export function WaveSelect(props) {
 
   const selectedOption = () => WAVE_OPTIONS[props.value] || WAVE_OPTIONS[0]
 
-  onMount(() => {
+  onSettled(() => {
     const handleClickOutside = (e) => {
       if (containerRef && !containerRef.contains(e.target)) {
         setIsOpen(false)
       }
     }
     document.addEventListener("mousedown", handleClickOutside)
-    onCleanup(() => document.removeEventListener("mousedown", handleClickOutside))
+    return () => document.removeEventListener("mousedown", handleClickOutside)
   })
 
   const handlePrev = () => {
     const newValue = props.value > 0 ? props.value - 1 : WAVE_OPTIONS.length - 1
-    onChange(newValue)
+    props.onChange(newValue)
   }
 
   const handleNext = () => {
     const newValue = props.value < WAVE_OPTIONS.length - 1 ? props.value + 1 : 0
-    onChange(newValue)
+    props.onChange(newValue)
   }
 
   const handleSelect = (index) => {
-    onChange(index)
+    props.onChange(index)
     setIsOpen(false)
   }
 
@@ -164,7 +162,7 @@ export function WaveSelect(props) {
         </div>
       )}
 
-      {description && isHovered() && !isOpen() && <div class="wave-select-tooltip">{description}</div>}
+      {props.description && isHovered() && !isOpen() && <div class="wave-select-tooltip">{props.description}</div>}
     </section>
   )
 }

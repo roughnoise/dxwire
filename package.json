@@ -29,24 +29,20 @@
     "lint:fix": "biome check --write"
   },
   "dependencies": {
-    "@solidjs/router": "0.15.4",
+    "@solidjs/router": "2.0.1",
+    "@solidjs/web": "2.0.6",
     "midiwire": "0.13.2",
-    "solid-js": "1.9.21"
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
-    "@solidjs/testing-library": "0.8.10",
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@solidjs/vite-plugin": "3.0.1",
     "@testing-library/jest-dom": "7.0.1",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
     "jsdom": "31.3.0",
     "vite": "8.4.6",
-    "vite-plugin-solid": "2.11.17",
     "vitest": "5.1.2"
-  },
-  "overrides": {
-    "babel-plugin-jsx-dom-expressions": {
-      "parse5": "8.1.1"
-    }
   }
 }

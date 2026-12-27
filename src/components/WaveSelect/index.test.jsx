@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library"
-import { createSignal } from "solid-js"
+import { createSignal, flush } from "solid-js"
 import { describe, expect, it, vi } from "vitest"
 import { WaveSelect } from "./index"
 
@@ -132,12 +132,15 @@ describe("WaveSelect", () => {
       expect(document.querySelector(".wave-select-container")).toHaveClass("wave-select-sm")
 
       setSize("md")
+      flush()
       expect(document.querySelector(".wave-select-container")).toHaveClass("wave-select-md")
 
       setSize("lg")
+      flush()
       expect(document.querySelector(".wave-select-container")).toHaveClass("wave-select-lg")
 
       setSize("xl")
+      flush()
       expect(document.querySelector(".wave-select-container")).toHaveClass("wave-select-xl")
     })
 

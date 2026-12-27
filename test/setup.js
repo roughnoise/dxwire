@@ -1,8 +1,20 @@
-import { cleanup } from "@solidjs/testing-library"
+import { cleanup, fireEvent } from "@solidjs/testing-library"
 import * as matchers from "@testing-library/jest-dom/matchers"
+import { flush } from "solid-js"
 import { afterEach, expect, vi } from "vitest"
 
 expect.extend(matchers)
+
+// Solid 2 batches reactive writes until the next microtask. Flush after each
+// dispatched event so synchronous assertions in tests see updated state.
+for (const [eventName, dispatch] of Object.entries(fireEvent)) {
+  if (typeof dispatch !== "function") continue
+  fireEvent[eventName] = (...args) => {
+    const result = dispatch(...args)
+    flush()
+    return result
+  }
+}
 
 // Filter out SolidJS "computations created outside a `createRoot`" warnings in tests
 // These warnings occur because vi.mock hoists imports and some Solid primitives

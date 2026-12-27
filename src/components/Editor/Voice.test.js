@@ -1,3 +1,4 @@
+import { flush } from "solid-js"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createVoice } from "./Voice"
 
@@ -430,6 +431,7 @@ describe("createVoice", () => {
       ]
 
       voice.renameBank(0, "New Name")
+      flush()
 
       expect(voice.banks[0]()[0].name).toBe("New Name")
     })
@@ -437,6 +439,7 @@ describe("createVoice", () => {
     it("does nothing for invalid bank index", () => {
       const voice = createVoice()
       voice.banks[1]([{ name: "Bank", bank: {} }])
+      flush()
 
       voice.renameBank(-1, "New Name")
 
@@ -465,6 +468,7 @@ describe("createVoice", () => {
     it("throws error when no bank loaded", () => {
       const voice = createVoice()
       voice.banks[1]([])
+      flush()
 
       expect(() => voice.initVoice(0)).toThrow("No bank loaded")
     })
@@ -474,6 +478,7 @@ describe("createVoice", () => {
     it("throws error when no bank loaded", () => {
       const voice = createVoice()
       voice.banks[1]([])
+      flush()
 
       expect(() => voice.copyVoice(0, 1)).toThrow("No bank loaded")
     })
@@ -483,6 +488,7 @@ describe("createVoice", () => {
     it("throws error when no bank loaded", () => {
       const voice = createVoice()
       voice.banks[1]([])
+      flush()
 
       expect(() => voice.renameVoice(0, "New Name")).toThrow("No bank loaded")
     })
@@ -492,6 +498,7 @@ describe("createVoice", () => {
     it("throws error when no bank loaded", () => {
       const voice = createVoice()
       voice.banks[1]([])
+      flush()
 
       expect(() => voice.replaceVoiceInBank(0)).toThrow("No bank loaded")
     })
@@ -499,9 +506,11 @@ describe("createVoice", () => {
     it("should mark as saved after replacing voice in bank", () => {
       const voice = createVoice()
       voice.operators[0].outputLevel[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
 
       voice.replaceVoiceInBank(0)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(false)
     })
   })
@@ -520,24 +529,28 @@ describe("createVoice", () => {
     it("should mark unsaved when an operator parameter changes", () => {
       const voice = createVoice()
       voice.operators[0].outputLevel[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
     })
 
     it("should mark unsaved when global parameter changes", () => {
       const voice = createVoice()
       voice.global.algorithm[1](5)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
     })
 
     it("should mark unsaved when LFO parameter changes", () => {
       const voice = createVoice()
       voice.lfo.speed[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
     })
 
     it("should mark unsaved when pitch EG parameter changes", () => {
       const voice = createVoice()
       voice.pitchEG.rate1[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
     })
 
@@ -553,21 +566,25 @@ describe("createVoice", () => {
     it("should reset unsaved changes to false", () => {
       const voice = createVoice()
       voice.operators[0].outputLevel[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
 
       voice.markSaved()
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(false)
     })
 
     it("should set justSaved to true when called with showIndicator", () => {
       const voice = createVoice()
       voice.markSaved(true)
+      flush()
       expect(voice.justSaved[0]()).toBe(true)
     })
 
     it("should not set justSaved when called with showIndicator=false", () => {
       const voice = createVoice()
       voice.markSaved(false)
+      flush()
       expect(voice.justSaved[0]()).toBe(false)
     })
 
@@ -575,9 +592,11 @@ describe("createVoice", () => {
       const voice = createVoice()
       vi.useFakeTimers()
       voice.markSaved(true)
+      flush()
       expect(voice.justSaved[0]()).toBe(true)
 
       vi.advanceTimersByTime(2000)
+      flush()
       expect(voice.justSaved[0]()).toBe(false)
       vi.useRealTimers()
     })
@@ -587,9 +606,11 @@ describe("createVoice", () => {
     it("should reset unsaved changes to false", () => {
       const voice = createVoice()
       voice.operators[0].outputLevel[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
 
       voice.discardChanges()
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(false)
     })
 
@@ -597,9 +618,11 @@ describe("createVoice", () => {
       const voice = createVoice()
       const originalValue = voice.operators[0].outputLevel[0]()
       voice.operators[0].outputLevel[1](50)
+      flush()
       expect(voice.operators[0].outputLevel[0]()).toBe(50)
 
       voice.discardChanges()
+      flush()
       expect(voice.operators[0].outputLevel[0]()).toBe(originalValue)
     })
   })
@@ -608,6 +631,7 @@ describe("createVoice", () => {
     it("should reset unsaved changes when loading a new voice", () => {
       const voice = createVoice()
       voice.operators[0].outputLevel[1](50)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(true)
 
       const mockVoice = {
@@ -635,6 +659,7 @@ describe("createVoice", () => {
       }
 
       voice.loadFromVoice(mockVoice)
+      flush()
       expect(voice.hasUnsavedChanges[0]()).toBe(false)
     })
   })

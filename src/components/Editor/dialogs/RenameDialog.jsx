@@ -1,4 +1,4 @@
-import { createSignal, onMount } from "solid-js"
+import { createSignal, onSettled } from "solid-js"
 import { Modal } from "../../Modal/index.jsx"
 import "./style.css"
 
@@ -12,12 +12,11 @@ import "./style.css"
  * @returns {import("solid-js").JSX.Element}
  */
 export function RenameDialog(props) {
-  const { currentName, title, onConfirm, onCancel } = props
-  const [name, setName] = createSignal(currentName)
+  const [name, setName] = createSignal(props.currentName)
   /** @type {HTMLInputElement | undefined} */
   let inputRef
 
-  onMount(() => {
+  onSettled(() => {
     if (inputRef) {
       inputRef.focus()
       inputRef.select()
@@ -28,12 +27,12 @@ export function RenameDialog(props) {
     e.preventDefault()
     const trimmedName = name().trim()
     if (trimmedName) {
-      onConfirm(trimmedName)
+      props.onConfirm(trimmedName)
     }
   }
 
   return (
-    <Modal title={title} onClose={onCancel} size="small">
+    <Modal title={props.title} onClose={props.onCancel} size="small">
       <form onSubmit={handleSubmit}>
         <input
           ref={inputRef}
@@ -42,13 +41,13 @@ export function RenameDialog(props) {
           onInput={(e) => setName(e.currentTarget.value)}
           placeholder="Name"
           class="rename-input"
-          maxLength={10}
+          maxlength={10}
         />
         <div class="rename-buttons">
           <button type="submit" class="rename-confirm">
             Rename
           </button>
-          <button type="button" class="rename-cancel" onClick={onCancel}>
+          <button type="button" class="rename-cancel" onClick={props.onCancel}>
             Cancel
           </button>
         </div>

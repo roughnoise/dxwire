@@ -33,9 +33,9 @@ describe("PitchEG", () => {
   it("renders all level knobs", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("L1 knob")).toBeInTheDocument()
@@ -47,9 +47,9 @@ describe("PitchEG", () => {
   it("renders all rate knobs", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("R1 knob")).toBeInTheDocument()
@@ -61,9 +61,9 @@ describe("PitchEG", () => {
   it("displays correct initial values", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByLabelText("L1 knob")).toBeInTheDocument()
@@ -73,9 +73,9 @@ describe("PitchEG", () => {
   it("has correct CSS classes for sections", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".pitch-eg-section")).toBeInTheDocument()
@@ -86,9 +86,9 @@ describe("PitchEG", () => {
   it("updates level1 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -102,9 +102,9 @@ describe("PitchEG", () => {
   it("updates level2 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -118,9 +118,9 @@ describe("PitchEG", () => {
   it("updates level3 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -134,9 +134,9 @@ describe("PitchEG", () => {
   it("updates level4 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -150,9 +150,9 @@ describe("PitchEG", () => {
   it("updates rate1 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -166,9 +166,9 @@ describe("PitchEG", () => {
   it("updates rate2 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -182,9 +182,9 @@ describe("PitchEG", () => {
   it("updates rate3 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")
@@ -198,9 +198,9 @@ describe("PitchEG", () => {
   it("updates rate4 value when changed", async () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <PitchEG />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     const inputs = document.querySelectorAll(".knob-input")

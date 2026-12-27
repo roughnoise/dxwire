@@ -27,9 +27,9 @@ export function RidgedSwitch(props) {
       class={`ridged-switch ${sizeClass()} ${props.value ? "on" : "off"}`}
       onClick={handleClick}
       role="switch"
-      aria-checked={props.value}
+      aria-checked={props.value ? "true" : "false"}
       aria-label={props.description}
-      tabIndex={0}
+      tabindex={0}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " " || e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault()

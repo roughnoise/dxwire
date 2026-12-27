@@ -1,8 +1,16 @@
-import { Route, Router } from "@solidjs/router"
-import { render } from "solid-js/web"
+import { createRouter } from "@solidjs/router"
+import { render } from "@solidjs/web"
 import { NotFound } from "./pages/_404.jsx"
 import { Home } from "./pages/Home/index.jsx"
 import "./style.css"
+
+const Router = createRouter({
+  base: import.meta.env.PROD ? "/dxwire" : "/",
+  routes: [
+    { path: "/", component: Home },
+    { path: "*", component: NotFound },
+  ],
+})
 
 /**
  * Main application component.
@@ -12,10 +20,7 @@ import "./style.css"
 function App() {
   return (
     <main>
-      <Router base={import.meta.env.PROD ? "/dxwire" : "/"}>
-        <Route path="/" component={Home} />
-        <Route path="*" component={NotFound} />
-      </Router>
+      <Router />
     </main>
   )
 }

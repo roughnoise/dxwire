@@ -12,18 +12,17 @@ import "./style.css"
  * @returns {import("solid-js").JSX.Element}
  */
 export function CopyVoiceDialog(props) {
-  const { voiceNames, currentIndex, onConfirm, onCancel } = props
-  const [selectedSlot, setSelectedSlot] = createSignal(currentIndex)
+  const [selectedSlot, setSelectedSlot] = createSignal(props.currentIndex)
 
   return (
-    <Modal title="Copy Voice to Slot" onClose={onCancel} size="small">
+    <Modal title="Copy Voice to Slot" onClose={props.onCancel} size="small">
       <div class="slot-grid">
         {Array.from({ length: 32 }, (_, i) => (
           <button
             type="button"
-            class={`slot-button ${i === selectedSlot() ? "current" : ""} ${i === currentIndex ? "source" : ""}`}
+            class={`slot-button ${i === selectedSlot() ? "current" : ""} ${i === props.currentIndex ? "source" : ""}`}
             onClick={() => setSelectedSlot(i)}
-            title={voiceNames[i] || "Empty"}
+            title={props.voiceNames[i] || "Empty"}
           >
             {i + 1}
           </button>
@@ -33,12 +32,12 @@ export function CopyVoiceDialog(props) {
         <button
           type="button"
           class="copy-confirm"
-          onClick={() => onConfirm(selectedSlot())}
-          disabled={selectedSlot() === currentIndex}
+          onClick={() => props.onConfirm(selectedSlot())}
+          disabled={selectedSlot() === props.currentIndex}
         >
           Copy
         </button>
-        <button type="button" class="copy-cancel" onClick={onCancel}>
+        <button type="button" class="copy-cancel" onClick={props.onCancel}>
           Cancel
         </button>
       </div>

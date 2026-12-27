@@ -1,5 +1,5 @@
 import { DX7Bank, DX7Voice, noteNameToNumber, noteNumberToName } from "midiwire"
-import { createSignal } from "solid-js"
+import { createSignal, flush } from "solid-js"
 import { loadBanks, loadSettings, saveBanks, saveSettings } from "./storage.js"
 
 /** @type {string[]} */
@@ -24,6 +24,7 @@ const WAVE_MAP = { TRIANGLE: 0, "SAW DOWN": 1, "SAW UP": 2, SQUARE: 3, SINE: 4, 
 function wrapSetter(setter, callback) {
   return (value) => {
     setter(value)
+    flush()
     callback()
   }
 }

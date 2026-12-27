@@ -33,9 +33,9 @@ describe("WaveformDisplay", () => {
   it("renders envelope graph", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <WaveformDisplay />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByRole("img")).toBeInTheDocument()
@@ -44,9 +44,9 @@ describe("WaveformDisplay", () => {
   it("has correct CSS class", () => {
     const mockVoice = createMockVoice()
     render(() => (
-      <VoiceContext.Provider value={mockVoice}>
+      <VoiceContext value={mockVoice}>
         <WaveformDisplay />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(document.querySelector(".waveform-display")).toBeInTheDocument()

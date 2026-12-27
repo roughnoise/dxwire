@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup, onMount } from "solid-js"
+import { createEffect, createSignal, onSettled } from "solid-js"
 import "./style.css"
 
 /**
@@ -54,63 +54,66 @@ export function MenuButton(props) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     document.addEventListener("mousedown", handleClickOutside)
-    onCleanup(() => document.removeEventListener("mousedown", handleClickOutside))
+    return () => document.removeEventListener("mousedown", handleClickOutside)
   })
 
   // Handle keyboard navigation when menu is open
-  createEffect(() => {
-    if (!isOpen()) {
-      setFocusedIndex(-1)
-      return
-    }
-
-    const handleKeyDown = (e) => {
-      if (!isOpen()) return
-      const valid = validChildren()
-
-      switch (e.key) {
-        case "ArrowDown":
-          e.preventDefault()
-          setFocusedIndex((prev) => {
-            if (prev === -1) return 0
-            return (prev + 1) % valid.length
-          })
-          break
-        case "ArrowUp":
-          e.preventDefault()
-          setFocusedIndex((prev) => {
-            if (prev === -1) return valid.length - 1
-            return (prev - 1 + valid.length) % valid.length
-          })
-          break
-        case "Enter":
-          e.preventDefault()
-          {
-            const currentFocused = focusedIndex()
-            if (currentFocused >= 0 && currentFocused < valid.length) {
-              const { props } = valid[currentFocused]
-              if (props.onClick) {
-                props.onClick()
-              }
-              setIsOpen(false)
-              setFocusedIndex(-1)
-            }
-          }
-          break
-        case "Escape":
-          e.preventDefault()
-          setIsOpen(false)
-          setFocusedIndex(-1)
-          buttonRef?.focus()
-          break
+  createEffect(
+    () => isOpen(),
+    (open) => {
+      if (!open) {
+        setFocusedIndex(-1)
+        return
       }
-    }
 
-    document.addEventListener("keydown", handleKeyDown)
-    onCleanup(() => document.removeEventListener("keydown", handleKeyDown))
-  })
+      const handleKeyDown = (e) => {
+        if (!isOpen()) return
+        const valid = validChildren()
+
+        switch (e.key) {
+          case "ArrowDown":
+            e.preventDefault()
+            setFocusedIndex((prev) => {
+              if (prev === -1) return 0
+              return (prev + 1) % valid.length
+            })
+            break
+          case "ArrowUp":
+            e.preventDefault()
+            setFocusedIndex((prev) => {
+              if (prev === -1) return valid.length - 1
+              return (prev - 1 + valid.length) % valid.length
+            })
+            break
+          case "Enter":
+            e.preventDefault()
+            {
+              const currentFocused = focusedIndex()
+              if (currentFocused >= 0 && currentFocused < valid.length) {
+                const { props } = valid[currentFocused]
+                if (props.onClick) {
+                  props.onClick()
+                }
+                setIsOpen(false)
+                setFocusedIndex(-1)
+              }
+            }
+            break
+          case "Escape":
+            e.preventDefault()
+            setIsOpen(false)
+            setFocusedIndex(-1)
+            buttonRef?.focus()
+            break
+        }
+      }
+
+      document.addEventListener("keydown", handleKeyDown)
+      return () => document.removeEventListener("keydown", handleKeyDown)
+    },
+  )
 
   const handleButtonClick = () => {
     setIsOpen((prev) => {
@@ -192,12 +195,15 @@ function MenuItemWrapper(props) {
   /** @type {HTMLButtonElement | undefined} */
   let itemRef
 
-  createEffect(() => {
-    if (props.isFocused() && itemRef) {
-      /** @type {HTMLButtonElement} */
-      itemRef.focus()
-    }
-  })
+  createEffect(
+    () => props.isFocused(),
+    (focused) => {
+      if (focused && itemRef) {
+        /** @type {HTMLButtonElement} */
+        itemRef.focus()
+      }
+    },
+  )
 
   const handleClick = () => {
     if (props.props.onClick) {
@@ -214,7 +220,7 @@ function MenuItemWrapper(props) {
       onClick={handleClick}
       onMouseEnter={props.onMouseEnter}
       disabled={props.props.disabled}
-      tabIndex={-1}
+      tabindex={-1}
     >
       {props.props.label}
     </button>

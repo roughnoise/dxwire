@@ -1,5 +1,5 @@
 import { DX7Bank, isMIDISupported } from "midiwire"
-import { createEffect, createMemo, createSignal, Index, onCleanup, onMount } from "solid-js"
+import { createEffect, createMemo, createSignal, For, onSettled } from "solid-js"
 import {
   GearIcon,
   HelpIcon,
@@ -160,6 +160,9 @@ function HeaderContent() {
   const [sendingVoice, setSendingVoice] = createSignal(false)
   const [requestingBank, setRequestingBank] = createSignal(false)
 
+  const currentBankIndex = () => voice.currentBank[0]()
+  const currentVoiceIdx = () => voice.currentVoiceIndex[0]()
+
   // Listen for incoming SysEx messages
   const setupSysExListener = () => {
     if (!midi()?.connection) return
@@ -196,11 +199,14 @@ function HeaderContent() {
   }
 
   // Set up effect for SysEx listener
-  createEffect(() => {
-    if (midi()) {
-      return setupSysExListener()
-    }
-  })
+  createEffect(
+    () => midi(),
+    (midiInstance) => {
+      if (midiInstance) {
+        return setupSysExListener()
+      }
+    },
+  )
 
   const pendingBankChange = createSignal(null)
   const pendingVoiceChange = createSignal(null)
@@ -247,14 +253,17 @@ function HeaderContent() {
   let voiceSelectRef
 
   // Ensure select values stay synchronized
-  createEffect(() => {
-    if (bankSelectRef) {
-      bankSelectRef.value = String(currentBankIndex())
-    }
-    if (voiceSelectRef) {
-      voiceSelectRef.value = String(currentVoiceIdx())
-    }
-  })
+  createEffect(
+    () => [currentBankIndex(), currentVoiceIdx()],
+    ([bankIndex, voiceIndex]) => {
+      if (bankSelectRef) {
+        bankSelectRef.value = String(bankIndex)
+      }
+      if (voiceSelectRef) {
+        voiceSelectRef.value = String(voiceIndex)
+      }
+    },
+  )
 
   const handleVoiceChange = (e) => {
     const index = Number(e.target.value)
@@ -300,7 +309,7 @@ function HeaderContent() {
   }
 
   // Keyboard shortcut for save (Ctrl/Cmd+S)
-  onMount(() => {
+  onSettled(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "s") {
         e.preventDefault()
@@ -310,9 +319,9 @@ function HeaderContent() {
       }
     }
     window.addEventListener("keydown", handleKeyDown)
-    onCleanup(() => {
+    return () => {
       window.removeEventListener("keydown", handleKeyDown)
-    })
+    }
   })
 
   /**
@@ -382,9 +391,6 @@ function HeaderContent() {
     }
   }
 
-  const currentBankIndex = () => voice.currentBank[0]()
-  const currentVoiceIdx = () => voice.currentVoiceIndex[0]()
-
   const bankNames = createMemo(() => voice.getBankNames())
   const voiceNames = createMemo(() => {
     const idx = currentBankIndex()
@@ -401,7 +407,9 @@ function HeaderContent() {
             <span class="header-logo-subtitle">DX7 Patch Editor and Manager</span>
           </div>
           <select ref={bankSelectRef} class="bank-select-header" value={currentBankIndex()} onChange={handleBankChange}>
-            <Index each={bankNames()}>{(name, i) => <option value={i}>{name() || `Bank ${i + 1}`}</option>}</Index>
+            <For each={bankNames()} keyed={false}>
+              {(name, i) => <option value={i}>{name() || `Bank ${i + 1}`}</option>}
+            </For>
           </select>
           <BankManageMenu />
           <select
@@ -410,13 +418,13 @@ function HeaderContent() {
             value={currentVoiceIdx()}
             onChange={handleVoiceChange}
           >
-            <Index each={voiceNames()}>
+            <For each={voiceNames()} keyed={false}>
               {(name, i) => (
                 <option value={i}>
                   {i + 1}. {name() || "(Empty)"}
                 </option>
               )}
-            </Index>
+            </For>
           </select>
           <VoiceManageMenu />
           <div class="header-separator" />

@@ -1,4 +1,4 @@
-import { createSignal, For, onCleanup, onMount } from "solid-js"
+import { createSignal, For, onSettled } from "solid-js"
 import "./style.css"
 
 const Curves = {
@@ -79,8 +79,6 @@ const CURVE_OPTIONS_MIRRORED = [
  * @param {string} [props.side="left"] - Which side: "left" | "right" (right mirrors the curves)
  */
 export function CurveSelect(props) {
-  const { onChange, description = "", side = "left" } = props
-
   const [isOpen, setIsOpen] = createSignal(false)
   const [isHovered, setIsHovered] = createSignal(false)
   /** @type {HTMLElement | undefined} */
@@ -93,31 +91,31 @@ export function CurveSelect(props) {
     return "curve-select-md"
   }
 
-  const curveOptions = () => (side === "right" ? CURVE_OPTIONS_MIRRORED : CURVE_OPTIONS_NORMAL)
+  const curveOptions = () => (props.side === "right" ? CURVE_OPTIONS_MIRRORED : CURVE_OPTIONS_NORMAL)
   const selectedOption = () => curveOptions()[props.value] || curveOptions()[0]
 
-  onMount(() => {
+  onSettled(() => {
     const handleClickOutside = (e) => {
       if (containerRef && !containerRef.contains(e.target)) {
         setIsOpen(false)
       }
     }
     document.addEventListener("mousedown", handleClickOutside)
-    onCleanup(() => document.removeEventListener("mousedown", handleClickOutside))
+    return () => document.removeEventListener("mousedown", handleClickOutside)
   })
 
   const handlePrev = () => {
     const newValue = props.value > 0 ? props.value - 1 : curveOptions().length - 1
-    onChange(newValue)
+    props.onChange(newValue)
   }
 
   const handleNext = () => {
     const newValue = props.value < curveOptions().length - 1 ? props.value + 1 : 0
-    onChange(newValue)
+    props.onChange(newValue)
   }
 
   const handleSelect = (index) => {
-    onChange(index)
+    props.onChange(index)
     setIsOpen(false)
   }
 
@@ -169,7 +167,7 @@ export function CurveSelect(props) {
                   onClick={() => handleSelect(index())}
                   title={option.name}
                   role="option"
-                  aria-selected={index() === props.value}
+                  aria-selected={index() === props.value ? "true" : "false"}
                 >
                   <IconComponent />
                   <span class="curve-select-option-name">{option.name}</span>
@@ -180,7 +178,7 @@ export function CurveSelect(props) {
         </div>
       )}
 
-      {description && isHovered() && !isOpen() && <div class="curve-select-tooltip">{description}</div>}
+      {props.description && isHovered() && !isOpen() && <div class="curve-select-tooltip">{props.description}</div>}
     </section>
   )
 }

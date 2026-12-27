@@ -39,8 +39,6 @@ import "./style.css"
  * />
  */
 export function ToggleSwitch(props) {
-  const { onChange } = props
-
   const [isLabelHovered, setIsLabelHovered] = createSignal(false)
   /** @type {HTMLDivElement | undefined} */
   let dualToggleRef
@@ -48,7 +46,7 @@ export function ToggleSwitch(props) {
   let singleToggleRef
 
   const handleToggle = () => {
-    onChange(!props.value)
+    props.onChange(!props.value)
   }
 
   const handleKeyDown = (e) => {
@@ -59,7 +57,7 @@ export function ToggleSwitch(props) {
       e.preventDefault()
       const newValue = e.key === "ArrowRight" || e.key === "ArrowDown"
       if (newValue !== props.value) {
-        onChange(newValue)
+        props.onChange(newValue)
       }
     }
   }
@@ -87,8 +85,8 @@ export function ToggleSwitch(props) {
             onClick={handleToggle}
             onMouseDown={() => dualToggleRef?.focus()}
             role="switch"
-            aria-checked={props.value}
-            tabIndex={0}
+            aria-checked={props.value ? "true" : "false"}
+            tabindex={0}
             onKeyDown={handleKeyDown}
           >
             <div class="toggle-track">
@@ -120,8 +118,8 @@ export function ToggleSwitch(props) {
               onClick={handleToggle}
               onMouseDown={() => singleToggleRef?.focus()}
               role="switch"
-              aria-checked={props.value}
-              tabIndex={0}
+              aria-checked={props.value ? "true" : "false"}
+              tabindex={0}
               onKeyDown={handleKeyDown}
             >
               <div class="toggle-track">

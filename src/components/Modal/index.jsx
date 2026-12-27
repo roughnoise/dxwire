@@ -1,4 +1,4 @@
-import { onCleanup, onMount } from "solid-js"
+import { onSettled } from "solid-js"
 import "./style.css"
 
 /**
@@ -11,24 +11,22 @@ import "./style.css"
  * @returns {import("solid-js").JSX.Element}
  */
 export function Modal(props) {
-  const { title, onClose, children, size = "medium" } = props
-
-  onMount(() => {
+  onSettled(() => {
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
-    onCleanup(() => {
+    return () => {
       document.body.style.overflow = originalOverflow
-    })
+    }
   })
 
   const handleOverlayClick = () => {
-    onClose()
+    props.onClose()
   }
 
   const handleOverlayKeyDown = (e) => {
     if (e.key === "Escape") {
       e.preventDefault()
-      onClose()
+      props.onClose()
     }
   }
 
@@ -36,7 +34,7 @@ export function Modal(props) {
     e.stopPropagation()
   }
 
-  const sizeClass = `modal-content--${size}`
+  const sizeClass = () => `modal-content--${props.size || "medium"}`
 
   return (
     <section
@@ -45,25 +43,25 @@ export function Modal(props) {
       onKeyDown={handleOverlayKeyDown}
       role="dialog"
       aria-modal="true"
-      tabIndex={-1}
+      tabindex={-1}
     >
       <div
-        class={`modal-content ${sizeClass}`}
+        class={`modal-content ${sizeClass()}`}
         onClick={handleContentClick}
         onKeyDown={handleOverlayKeyDown}
         role="dialog"
-        tabIndex={-1}
+        tabindex={-1}
         aria-modal="true"
       >
-        {title && (
+        {props.title && (
           <div class="modal-header">
-            <h2>{title}</h2>
-            <button type="button" class="modal-close" onClick={onClose} aria-label="Close">
+            <h2>{props.title}</h2>
+            <button type="button" class="modal-close" onClick={props.onClose} aria-label="Close">
               ×
             </button>
           </div>
         )}
-        <div class="modal-body">{children}</div>
+        <div class="modal-body">{props.children}</div>
       </div>
     </section>
   )

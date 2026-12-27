@@ -1,4 +1,5 @@
 import { render, screen } from "@solidjs/testing-library"
+import { createRoot } from "solid-js"
 import { describe, expect, it, vi } from "vitest"
 import { useVoice, VoiceContext, voiceInstance } from "./VoiceContext.jsx"
 
@@ -82,9 +83,9 @@ describe("VoiceContext", () => {
     }
 
     render(() => (
-      <VoiceContext.Provider value={voiceInstance}>
+      <VoiceContext value={voiceInstance}>
         <TestComponent />
-      </VoiceContext.Provider>
+      </VoiceContext>
     ))
 
     expect(screen.getByTestId("voice-name")).toHaveTextContent("Test Voice")
@@ -92,13 +93,15 @@ describe("VoiceContext", () => {
 
   it("throws error when useVoice is used outside provider", () => {
     // Test that useVoice throws when called outside provider
-    // We call it directly outside of component render to avoid SolidJS rendering issues
     let thrownError = null
-    try {
-      useVoice()
-    } catch (err) {
-      thrownError = err
-    }
+    createRoot((dispose) => {
+      try {
+        useVoice()
+      } catch (err) {
+        thrownError = err
+      }
+      dispose()
+    })
 
     expect(thrownError).not.toBeNull()
     expect(thrownError.message).toBe("useVoice must be used within an Editor component")

@@ -19,24 +19,24 @@ import "./style.css"
  * @returns {import("solid-js").JSX.Element}
  */
 export function Operator(props) {
-  const { number } = props
   const voice = useVoice()
-  const op = voice.operators[number - 1]
+  const number = () => props.number
+  const op = () => voice.operators[number() - 1]
 
   const freqDisplay = createMemo(() =>
-    calculateFrequency(op.mode[0](), op.coarse[0](), op.fine[0](), op.detune[0]() - 7),
+    calculateFrequency(op().mode[0](), op().coarse[0](), op().fine[0](), op().detune[0]() - 7),
   )
 
   return (
-    <div class={`operator op${number}`}>
+    <div class={`operator op${number()}`}>
       <div class="freq-controls">
         <div class="freq-header-row">
           <div class="op-header">
-            <div class={`op-label ${op.enabled[0]() ? "on" : "off"}`}>{number}</div>
+            <div class={`op-label ${op().enabled[0]() ? "on" : "off"}`}>{number()}</div>
             <RidgedSwitch
-              value={op.enabled[0]()}
+              value={op().enabled[0]()}
               onChange={(v) => {
-                op.enabled[1](v)
+                op().enabled[1](v)
               }}
               description="Operator On/Off"
             />
@@ -45,9 +45,9 @@ export function Operator(props) {
             option1="Ratio"
             option2="Fixed"
             description="Mode"
-            value={op.mode[0]() === 1}
+            value={op().mode[0]() === 1}
             onChange={(v) => {
-              op.mode[1](v ? 1 : 0)
+              op().mode[1](v ? 1 : 0)
             }}
             size="sm"
           />
@@ -61,9 +61,9 @@ export function Operator(props) {
             max={7}
             showValueInput={voice.settings[0]().showValueInputs}
             size="md"
-            value={op.detune[0]() - 7}
+            value={op().detune[0]() - 7}
             onChange={(v) => {
-              op.detune[1](v + 7)
+              op().detune[1](v + 7)
             }}
           />
           <Knob
@@ -73,9 +73,9 @@ export function Operator(props) {
             max={31}
             showValueInput={voice.settings[0]().showValueInputs}
             size="md"
-            value={op.coarse[0]()}
+            value={op().coarse[0]()}
             onChange={(v) => {
-              op.coarse[1](v)
+              op().coarse[1](v)
             }}
           />
           <Knob
@@ -85,9 +85,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="md"
-            value={op.fine[0]()}
+            value={op().fine[0]()}
             onChange={(v) => {
-              op.fine[1](v)
+              op().fine[1](v)
             }}
           />
         </div>
@@ -95,8 +95,8 @@ export function Operator(props) {
       <div class="envelope-display">
         <EnvelopeGraph
           type="amplitude"
-          levels={[op.egLevel1[0](), op.egLevel2[0](), op.egLevel3[0](), op.egLevel4[0]()]}
-          rates={[op.egRate1[0](), op.egRate2[0](), op.egRate3[0](), op.egRate4[0]()]}
+          levels={[op().egLevel1[0](), op().egLevel2[0](), op().egLevel3[0](), op().egLevel4[0]()]}
+          rates={[op().egRate1[0](), op().egRate2[0](), op().egRate3[0](), op().egRate4[0]()]}
           showADSR={voice.settings[0]().showADSR}
         />
       </div>
@@ -109,9 +109,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egLevel1[0]()}
+            value={op().egLevel1[0]()}
             onChange={(v) => {
-              op.egLevel1[1](v)
+              op().egLevel1[1](v)
             }}
           />
           <Knob
@@ -121,9 +121,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egLevel2[0]()}
+            value={op().egLevel2[0]()}
             onChange={(v) => {
-              op.egLevel2[1](v)
+              op().egLevel2[1](v)
             }}
           />
           <Knob
@@ -133,9 +133,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egLevel3[0]()}
+            value={op().egLevel3[0]()}
             onChange={(v) => {
-              op.egLevel3[1](v)
+              op().egLevel3[1](v)
             }}
           />
           <Knob
@@ -145,9 +145,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egLevel4[0]()}
+            value={op().egLevel4[0]()}
             onChange={(v) => {
-              op.egLevel4[1](v)
+              op().egLevel4[1](v)
             }}
           />
         </div>
@@ -159,9 +159,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egRate1[0]()}
+            value={op().egRate1[0]()}
             onChange={(v) => {
-              op.egRate1[1](v)
+              op().egRate1[1](v)
             }}
           />
           <Knob
@@ -171,9 +171,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egRate2[0]()}
+            value={op().egRate2[0]()}
             onChange={(v) => {
-              op.egRate2[1](v)
+              op().egRate2[1](v)
             }}
           />
           <Knob
@@ -183,9 +183,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egRate3[0]()}
+            value={op().egRate3[0]()}
             onChange={(v) => {
-              op.egRate3[1](v)
+              op().egRate3[1](v)
             }}
           />
           <Knob
@@ -195,9 +195,9 @@ export function Operator(props) {
             max={99}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.egRate4[0]()}
+            value={op().egRate4[0]()}
             onChange={(v) => {
-              op.egRate4[1](v)
+              op().egRate4[1](v)
             }}
           />
         </div>
@@ -212,16 +212,16 @@ export function Operator(props) {
             indicatorOffAtMin={true}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.leftDepth[0]()}
+            value={op().leftDepth[0]()}
             onChange={(v) => {
-              op.leftDepth[1](v)
+              op().leftDepth[1](v)
             }}
           />
           <Slider
             title="Breakpoint"
-            value={op.breakPoint[0]()}
+            value={op().breakPoint[0]()}
             onChange={(v) => {
-              op.breakPoint[1](v)
+              op().breakPoint[1](v)
             }}
             description="Keyboard Level Scaling Break Point"
             min={0}
@@ -245,9 +245,9 @@ export function Operator(props) {
             indicatorOffAtMin={true}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.rightDepth[0]()}
+            value={op().rightDepth[0]()}
             onChange={(v) => {
-              op.rightDepth[1](v)
+              op().rightDepth[1](v)
             }}
           />
         </div>
@@ -255,9 +255,9 @@ export function Operator(props) {
           <CurveSelect
             title="L Curve"
             description="Keyboard Level Scaling Left Curve"
-            value={op.leftCurve[0]()}
+            value={op().leftCurve[0]()}
             onChange={(v) => {
-              op.leftCurve[1](v)
+              op().leftCurve[1](v)
             }}
             size="md"
           />
@@ -269,17 +269,17 @@ export function Operator(props) {
             indicatorOffAtMin={true}
             showValueInput={voice.settings[0]().showValueInputs}
             size="sm"
-            value={op.rateScaling[0]()}
+            value={op().rateScaling[0]()}
             onChange={(v) => {
-              op.rateScaling[1](v)
+              op().rateScaling[1](v)
             }}
           />
           <CurveSelect
             title="R Curve"
             description="Keyboard Level Scaling Right Curve"
-            value={op.rightCurve[0]()}
+            value={op().rightCurve[0]()}
             onChange={(v) => {
-              op.rightCurve[1](v)
+              op().rightCurve[1](v)
             }}
             size="md"
             side="right"
@@ -297,9 +297,9 @@ export function Operator(props) {
               indicatorOffAtMin={true}
               showValueInput={voice.settings[0]().showValueInputs}
               size="md"
-              value={op.ampModSens[0]()}
+              value={op().ampModSens[0]()}
               onChange={(v) => {
-                op.ampModSens[1](v)
+                op().ampModSens[1](v)
               }}
             />
           </div>
@@ -312,9 +312,9 @@ export function Operator(props) {
               indicatorOffAtMin={true}
               showValueInput={voice.settings[0]().showValueInputs}
               size="lg"
-              value={op.outputLevel[0]()}
+              value={op().outputLevel[0]()}
               onChange={(v) => {
-                op.outputLevel[1](v)
+                op().outputLevel[1](v)
               }}
             />
           </div>
@@ -327,9 +327,9 @@ export function Operator(props) {
               indicatorOffAtMin={true}
               showValueInput={voice.settings[0]().showValueInputs}
               size="md"
-              value={op.keyVelocity[0]()}
+              value={op().keyVelocity[0]()}
               onChange={(v) => {
-                op.keyVelocity[1](v)
+                op().keyVelocity[1](v)
               }}
             />
           </div>

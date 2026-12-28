@@ -5,25 +5,29 @@
 
 .menu-button {
   padding: 6px 8px;
-  background: #4a4a4a;
-  border: 1px solid #555;
-  border-radius: 4px;
-  color: #fff;
+  border: 1px solid var(--rn-border);
+  border-radius: 6px;
+  background: var(--rn-raised);
+  color: var(--rn-text);
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
 .menu-button:hover:not(:disabled) {
-  background: #5a5a5a;
+  border-color: var(--rn-accent-border);
+  background: var(--rn-hover);
 }
 
 .menu-button:focus {
   outline: none;
-  border-color: #00ffff;
+  border-color: var(--rn-accent);
+  box-shadow: 0 0 0 2px var(--rn-accent-soft);
 }
 
 .menu-button:disabled {
@@ -33,6 +37,7 @@
 
 .menu-arrow {
   font-size: 10px;
+  color: var(--rn-muted);
 }
 
 .menu-icon {
@@ -48,21 +53,23 @@
   top: 100%;
   right: 0;
   margin-top: 4px;
-  background: #3a3a3a;
-  border: 1px solid #555;
-  border-radius: 4px;
   min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--rn-border);
+  border-radius: 8px;
+  background: var(--rn-raised);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   z-index: 100;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .menu-item {
   display: block;
   width: 100%;
-  padding: 10px 16px;
-  background: transparent;
+  padding: 9px 12px;
   border: 1px solid transparent;
-  color: #fff;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--rn-text);
   font-size: 13px;
   text-align: left;
   cursor: pointer;
@@ -73,8 +80,8 @@
 
 .menu-item:hover:not(:disabled),
 .menu-item.focused:not(:disabled) {
-  background: #4a4a4a;
-  border-color: #00ffff;
+  border-color: var(--rn-accent-border);
+  background: var(--rn-accent-soft);
 }
 
 .menu-item:disabled {
@@ -82,16 +89,8 @@
   cursor: not-allowed;
 }
 
-.menu-item:first-child {
-  border-radius: 3px 3px 0 0;
-}
-
-.menu-item:last-child {
-  border-radius: 0 0 3px 3px;
-}
-
 .menu-separator {
   height: 1px;
-  background: #555;
   margin: 4px 0;
+  background: var(--rn-hairline);
 }

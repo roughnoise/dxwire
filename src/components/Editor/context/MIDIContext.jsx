@@ -51,7 +51,7 @@ export function MIDIContextProvider(props) {
 
     /**
      * Updates the connection status for MIDI input and output devices.
-     * @param {Object} midiInstance - MIDI instance from midiwire
+     * @param {Object} midiInstance - MIDI instance from MIDIWire
      * @param {Object} midiInstance.device - Device manager
      * @param {Function} midiInstance.device.getOutputs - Get available outputs
      * @param {Function} midiInstance.device.getInputs - Get available inputs

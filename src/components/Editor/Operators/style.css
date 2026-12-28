@@ -137,16 +137,16 @@
 .eg-section,
 .level-section,
 .mod-section {
-  background: #3a3a3a;
-  border-bottom: 2px solid #1a1a1a;
-  border-left: 2px solid #1a1a1a;
+  background: var(--rn-surface);
+  border-bottom: 1px solid var(--rn-hairline);
+  border-left: 1px solid var(--rn-hairline);
   padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   font-size: 14px;
-  color: #ccc;
+  color: var(--rn-text);
   gap: 10px;
 }
 
@@ -165,16 +165,16 @@
 }
 
 .envelope-display {
-  background: #3a3a3a;
   justify-content: center;
-  padding: 0;
+  padding: 8px;
   overflow: hidden;
+  min-width: 280px;
 }
 
 .eg-section,
 .level-section,
 .mod-section {
-  border-left: 2px solid #1a1a1a;
+  border-left: 1px solid var(--rn-hairline);
 }
 
 .eg-section {
@@ -249,9 +249,10 @@
 }
 
 .op-label {
+  color: var(--rn-accent);
+  font-family: var(--rn-font-display);
   font-size: 18px;
-  font-weight: bold;
-  color: #00ffff;
+  font-weight: 600;
   transition:
     opacity 0.15s ease,
     color 0.15s ease;
@@ -259,7 +260,7 @@
 
 .op-label.off {
   opacity: 0.4;
-  color: #666;
+  color: var(--rn-dim);
 }
 
 .freq-knobs,
@@ -272,17 +273,16 @@
 }
 
 .freq-display {
-  font-family: "Courier New", monospace;
-  font-size: 11px;
-  font-weight: bold;
-  color: #00ffff;
-  background: #1a1a1a;
-  padding: 4px 8px;
-  border-radius: 3px;
   width: 110px;
+  padding: 4px 8px;
+  border: 1px solid var(--rn-border);
+  border-radius: 5px;
+  background: var(--rn-field);
+  color: var(--rn-accent);
+  font-family: var(--rn-font-mono);
+  font-size: 11px;
+  font-weight: 500;
   text-align: center;
-  border: 1px solid #333;
-  box-sizing: border-box;
   white-space: nowrap;
 }
 
@@ -292,9 +292,4 @@
   gap: 12px;
   align-items: flex-end;
   justify-content: center;
-}
-
-.envelope-display {
-  background: #2a2a2a;
-  min-width: 280px;
 }

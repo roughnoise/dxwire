@@ -1,4 +1,4 @@
-import { DX7Voice } from "midiwire"
+import { DX7Voice } from "@roughnoise/midiwire"
 import { flush } from "solid-js"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { saveBanks } from "./storage.js"

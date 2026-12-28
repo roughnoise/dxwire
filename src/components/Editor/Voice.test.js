@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createVoice } from "./Voice"
 
 // Mock midiwire
-vi.mock("midiwire", () => {
+vi.mock("@roughnoise/midiwire", () => {
   class DX7Bank {
     /** @type {string} */
     name

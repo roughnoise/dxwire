@@ -11,7 +11,7 @@ const localStorageMock = {
 vi.stubGlobal("localStorage", localStorageMock)
 
 // Mock DX7Bank
-vi.mock("midiwire", () => ({
+vi.mock("@roughnoise/midiwire", () => ({
   DX7Bank: {
     fromJSON: vi.fn((data) => ({
       toJSON: () => data,

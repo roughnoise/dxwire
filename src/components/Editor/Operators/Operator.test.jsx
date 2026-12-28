@@ -13,7 +13,7 @@ vi.mock("../context/VoiceContext", () => ({
 import { Operator } from "./Operator"
 
 // Mock midiwire
-vi.mock("midiwire", () => ({
+vi.mock("@roughnoise/midiwire", () => ({
   DX7Bank: class {},
   noteNameToNumber: (name) => {
     const notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]

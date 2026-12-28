@@ -21,7 +21,7 @@ import { Header } from "./index"
 
 // Mock midiwire
 const mockIsMIDISupported = vi.fn()
-vi.mock("midiwire", () => ({
+vi.mock("@roughnoise/midiwire", () => ({
   DX7Bank: {
     fromSysEx: (_data) => ({
       getVoice: (i) => ({ name: `Voice ${i + 1}` }),

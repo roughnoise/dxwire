@@ -1,4 +1,4 @@
-import { DX7Bank, DX7Voice, noteNameToNumber, noteNumberToName } from "midiwire"
+import { DX7Bank, DX7Voice, noteNameToNumber, noteNumberToName } from "@roughnoise/midiwire"
 import { createSignal, flush } from "solid-js"
 import { loadBanks, loadSettings, saveBanks, saveSettings } from "./storage.js"
 

@@ -24,7 +24,7 @@ const mockDeviceManager = {
   setupSelectors: mockSetupSelectors,
 }
 
-vi.mock("midiwire", () => ({
+vi.mock("@roughnoise/midiwire", () => ({
   createMIDIDeviceManager: vi.fn(() => Promise.resolve(mockDeviceManager)),
 }))
 
@@ -185,7 +185,7 @@ describe("MIDIContext", () => {
   })
 
   it("handles connection update callback", async () => {
-    const { createMIDIDeviceManager } = await import("midiwire")
+    const { createMIDIDeviceManager } = await import("@roughnoise/midiwire")
     let connectionUpdateCallback
 
     vi.mocked(createMIDIDeviceManager).mockImplementation(({ onConnectionUpdate }) => {

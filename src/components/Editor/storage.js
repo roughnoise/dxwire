@@ -1,4 +1,4 @@
-import { DX7Bank } from "midiwire"
+import { DX7Bank } from "@roughnoise/midiwire"
 
 const STORAGE_KEY = "dxwire"
 

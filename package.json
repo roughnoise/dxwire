@@ -29,9 +29,9 @@
     "lint:fix": "biome check --write"
   },
   "dependencies": {
+    "@roughnoise/midiwire": "1.0.0",
     "@solidjs/router": "2.0.1",
     "@solidjs/web": "2.0.6",
-    "midiwire": "0.13.2",
     "solid-js": "2.0.6"
   },
   "devDependencies": {

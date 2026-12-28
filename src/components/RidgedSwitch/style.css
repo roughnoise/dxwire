@@ -10,10 +10,10 @@
 }
 
 .ridged-switch:focus .ridged-switch-track {
-  border-color: #00ffff;
+  border-color: var(--rn-accent);
   box-shadow:
     inset 0 1px 3px rgba(0, 0, 0, 0.6),
-    0 0 0 2px rgba(0, 255, 255, 0.3);
+    0 0 0 2px var(--rn-accent-soft);
 }
 
 .ridged-switch.ridged-sm .ridged-switch-track {
@@ -31,16 +31,16 @@
   height: 6px;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.4) 0px,
-    rgba(0, 0, 0, 0.4) 0.5px,
+    rgba(0, 0, 0, 0.45) 0px,
+    rgba(0, 0, 0, 0.45) 0.5px,
     transparent 0.5px,
     transparent 2px,
-    rgba(0, 0, 0, 0.4) 2px,
-    rgba(0, 0, 0, 0.4) 2.5px,
+    rgba(0, 0, 0, 0.45) 2px,
+    rgba(0, 0, 0, 0.45) 2.5px,
     transparent 2.5px,
     transparent 4px,
-    rgba(0, 0, 0, 0.4) 4px,
-    rgba(0, 0, 0, 0.4) 4.5px
+    rgba(0, 0, 0, 0.45) 4px,
+    rgba(0, 0, 0, 0.45) 4.5px
   );
 }
 
@@ -63,16 +63,16 @@
   height: 8px;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.4) 0px,
-    rgba(0, 0, 0, 0.4) 1px,
+    rgba(0, 0, 0, 0.45) 0px,
+    rgba(0, 0, 0, 0.45) 1px,
     transparent 1px,
     transparent 2.5px,
-    rgba(0, 0, 0, 0.4) 2.5px,
-    rgba(0, 0, 0, 0.4) 3.5px,
+    rgba(0, 0, 0, 0.45) 2.5px,
+    rgba(0, 0, 0, 0.45) 3.5px,
     transparent 3.5px,
     transparent 5px,
-    rgba(0, 0, 0, 0.4) 5px,
-    rgba(0, 0, 0, 0.4) 6px
+    rgba(0, 0, 0, 0.45) 5px,
+    rgba(0, 0, 0, 0.45) 6px
   );
 }
 
@@ -95,16 +95,16 @@
   height: 10px;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.4) 0px,
-    rgba(0, 0, 0, 0.4) 1px,
+    rgba(0, 0, 0, 0.45) 0px,
+    rgba(0, 0, 0, 0.45) 1px,
     transparent 1px,
     transparent 3px,
-    rgba(0, 0, 0, 0.4) 3px,
-    rgba(0, 0, 0, 0.4) 4px,
+    rgba(0, 0, 0, 0.45) 3px,
+    rgba(0, 0, 0, 0.45) 4px,
     transparent 4px,
     transparent 6px,
-    rgba(0, 0, 0, 0.4) 6px,
-    rgba(0, 0, 0, 0.4) 7px
+    rgba(0, 0, 0, 0.45) 6px,
+    rgba(0, 0, 0, 0.45) 7px
   );
 }
 
@@ -127,16 +127,16 @@
   height: 12px;
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.4) 0px,
-    rgba(0, 0, 0, 0.4) 1.5px,
+    rgba(0, 0, 0, 0.45) 0px,
+    rgba(0, 0, 0, 0.45) 1.5px,
     transparent 1.5px,
     transparent 4px,
-    rgba(0, 0, 0, 0.4) 4px,
-    rgba(0, 0, 0, 0.4) 5.5px,
+    rgba(0, 0, 0, 0.45) 4px,
+    rgba(0, 0, 0, 0.45) 5.5px,
     transparent 5.5px,
     transparent 8px,
-    rgba(0, 0, 0, 0.4) 8px,
-    rgba(0, 0, 0, 0.4) 9.5px
+    rgba(0, 0, 0, 0.45) 8px,
+    rgba(0, 0, 0, 0.45) 9.5px
   );
 }
 
@@ -145,28 +145,34 @@
 }
 
 .ridged-switch-track {
-  background: linear-gradient(180deg, #222 0%, #1a1a1a 100%);
-  border: 1px solid #111;
-  border-radius: 2px;
   position: relative;
+  border: 1px solid var(--rn-border);
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--rn-surface) 0%, var(--rn-field) 100%);
   box-shadow:
     inset 0 1px 3px rgba(0, 0, 0, 0.6),
-    0 1px 0 rgba(255, 255, 255, 0.05);
+    0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .ridged-switch-thumb {
   position: absolute;
   top: 1px;
   left: 1px;
-  background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%);
-  border: 1px solid #1a1a1a;
+  border: 1px solid var(--rn-border);
   border-radius: 1px;
-  transition:
-    transform 0.15s ease,
-    background 0.15s ease;
+  background: linear-gradient(180deg, var(--rn-hover) 0%, var(--rn-raised) 100%);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.ridged-switch.on .ridged-switch-thumb {
+  border-color: var(--rn-accent-deep);
+  background: linear-gradient(180deg, var(--rn-accent) 0%, var(--rn-accent-deep) 100%);
 }
 
 .ridged-switch-ridges {

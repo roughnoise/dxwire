@@ -439,7 +439,7 @@ export function Algorithm() {
         <title>Algorithm connections</title>
         <defs>
           <marker id="arrowhead" markerWidth="3" markerHeight="3" refX="2.5" refY="1.5" orient="auto">
-            <polygon points="0 0, 3 1.5, 0 3" fill="#4dd0e1" />
+            <polygon points="0 0, 3 1.5, 0 3" fill="var(--rn-accent)" />
           </marker>
         </defs>
 
@@ -450,7 +450,7 @@ export function Algorithm() {
                 {(path) => (
                   <path
                     d={path}
-                    stroke={isOperatorEnabled(op.op) ? "#4dd0e1" : "#666"}
+                    stroke={isOperatorEnabled(op.op) ? "var(--rn-accent)" : "var(--rn-dim)"}
                     stroke-width="1.5"
                     fill="none"
                     opacity="0.8"
@@ -462,7 +462,7 @@ export function Algorithm() {
                 {(path) => (
                   <path
                     d={path}
-                    stroke={isOperatorEnabled(op.op) ? "#4dd0e1" : "#666"}
+                    stroke={isOperatorEnabled(op.op) ? "var(--rn-accent)" : "var(--rn-dim)"}
                     stroke-width="1.5"
                     fill="none"
                     opacity="0.8"

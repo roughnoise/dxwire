@@ -11,47 +11,56 @@
 }
 
 .midi-group label {
-  font-size: 11px;
-  color: #ccc;
+  width: 92px;
+  flex-shrink: 0;
+  color: var(--rn-muted);
+  font-family: var(--rn-font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  width: 80px;
-  flex-shrink: 0;
-  white-space: nowrap;
 }
 
 .midi-group select {
-  padding: 2px 6px;
-  font-size: 11px;
-  background: #3a3a3a;
-  color: #fff;
-  border: 1px solid #555;
-  border-radius: 3px;
-  cursor: pointer;
   min-width: 160px;
+  padding: 3px 6px;
+  border: 1px solid var(--rn-border);
+  border-radius: 5px;
+  background: var(--rn-raised);
+  color: var(--rn-text);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .midi-group select:focus {
   outline: none;
-  border-color: #00ffff;
+  border-color: var(--rn-accent);
+  box-shadow: 0 0 0 2px var(--rn-accent-soft);
 }
 
 .status-dot {
   display: inline-block;
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #666;
+  background: var(--rn-dim);
 }
 
 .status-dot.connected {
-  background: #4caf50;
-  box-shadow: 0 0 4px #4caf50;
+  background: var(--rn-success);
+  box-shadow: 0 0 5px rgba(143, 191, 154, 0.7);
 }
 
 .status-dot.disconnected {
-  background: #f44336;
-  box-shadow: 0 0 4px #f44336;
+  background: var(--rn-danger);
+  box-shadow: 0 0 5px rgba(217, 138, 138, 0.7);
 }

@@ -50,9 +50,10 @@ export function HelpModal(props) {
       <h3>Saving Changes</h3>
       <ul>
         <li>
-          The <strong>save indicator</strong> shows the current state: <span style={{ color: "#888" }}>No changes</span>{" "}
-          (gray), <span style={{ color: "#ffaa44" }}>Unsaved changes</span> (orange), or{" "}
-          <span style={{ color: "#66cc66" }}>Saved</span> (green)
+          The <strong>save indicator</strong> shows the current state:{" "}
+          <span style={{ color: "var(--rn-muted)" }}>No changes</span> (gray),{" "}
+          <span style={{ color: "var(--rn-warning)" }}>Unsaved changes</span> (orange), or{" "}
+          <span style={{ color: "var(--rn-success)" }}>Saved</span> (green)
         </li>
         <li>
           <SaveIcon size="sm" /> <strong>Save</strong> button saves the current voice to the selected bank slot
@@ -84,13 +85,14 @@ export function HelpModal(props) {
       <h3>Algorithm Visualization</h3>
       <ul>
         <li>
-          <span style={{ color: "#4caf50" }}>■</span> <strong>Green</strong> = Carrier (outputs sound)
+          <span style={{ color: "var(--rn-accent)" }}>■</span> <strong>Champagne</strong> = Carrier (outputs sound)
         </li>
         <li>
-          <span style={{ color: "#2196f3" }}>■</span> <strong>Blue</strong> = Modulator (modulates other operators)
+          <span style={{ color: "var(--rn-info)" }}>■</span> <strong>Blue</strong> = Modulator (modulates other
+          operators)
         </li>
         <li>
-          <span style={{ color: "#666" }}>■</span> <strong>Gray</strong> = Disabled operator
+          <span style={{ color: "var(--rn-dim)" }}>■</span> <strong>Gray</strong> = Disabled operator
         </li>
         <li>Lines show connections between operators</li>
       </ul>

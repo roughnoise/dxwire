@@ -2,9 +2,9 @@
   width: 100%;
   height: 100%;
   min-height: 140px;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 4px;
+  border: 1px solid var(--rn-border);
+  border-radius: 6px;
+  background: var(--rn-field);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,19 +18,19 @@
 
 /* Grid lines */
 .grid-line {
-  stroke: #333;
+  stroke: rgba(255, 255, 255, 0.06);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
 .grid-line-key {
-  stroke: #444;
+  stroke: rgba(255, 255, 255, 0.12);
   stroke-dasharray: 2, 2;
 }
 
 /* ADSR phase boundary markers (dotted lines from envelope peaks) */
 .adsr-marker {
-  stroke: #20b2aa;
+  stroke: rgba(231, 194, 126, 0.4);
   stroke-width: 1;
   stroke-dasharray: 3, 3;
   vector-effect: non-scaling-stroke;
@@ -38,39 +38,39 @@
 
 /* ADSR phase labels */
 .adsr-label {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--rn-font-mono);
   font-size: 9px;
   font-weight: 600;
 }
 
 .asdr-label-attack {
-  fill: #cc4499;
+  fill: #e7c27e;
 }
 
 .asdr-label-decay {
-  fill: #cc6666;
+  fill: #d99a6c;
 }
 
 .asdr-label-sustain {
-  fill: #66aa66;
+  fill: #8fbf9a;
 }
 
 .asdr-label-release {
-  fill: #9966bb;
+  fill: #7f9cc4;
 }
 
 /* Main envelope path (active segments - attack, decay, sustain) */
 .envelope-path {
-  stroke: #20b2aa;
+  stroke: var(--rn-accent);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
-/* Idle segment (before KEY ON) - light gray/dashed */
+/* Idle segment (before KEY ON) - dashed dim */
 .envelope-path-idle {
-  stroke: #666;
+  stroke: var(--rn-dim);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -78,9 +78,9 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* Release segment (after KEY OFF) - dashed teal */
+/* Release segment (after KEY OFF) - dashed accent */
 .envelope-path-release {
-  stroke: #20b2aa;
+  stroke: var(--rn-accent-deep);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -90,28 +90,28 @@
 
 /* Fill area under envelope */
 .envelope-fill {
-  fill: rgba(0, 255, 255, 0.1);
+  fill: rgba(231, 194, 126, 0.1);
 }
 
 .envelope-fill-attack {
-  fill: rgba(255, 0, 170, 0.2);
+  fill: rgba(231, 194, 126, 0.16);
 }
 
 .envelope-fill-decay {
-  fill: rgba(255, 68, 68, 0.2);
+  fill: rgba(217, 154, 108, 0.14);
 }
 
 .envelope-fill-sustain {
-  fill: rgba(68, 255, 68, 0.2);
+  fill: rgba(143, 191, 154, 0.14);
 }
 
 .envelope-fill-release {
-  fill: rgba(170, 68, 255, 0.2);
+  fill: rgba(127, 156, 196, 0.14);
 }
 
 /* Concert pitch reference line (pitch mode only) */
 .concert-pitch-line {
-  stroke: #888;
+  stroke: var(--rn-dim);
   stroke-width: 1;
   stroke-dasharray: 4, 2;
   vector-effect: non-scaling-stroke;
@@ -119,24 +119,24 @@
 
 /* Level markers (6 points) */
 .level-marker {
-  fill: #00ffff;
-  stroke: #1a1a1a;
+  fill: var(--rn-accent);
+  stroke: var(--rn-field);
   stroke-width: 1;
 }
 
 .level-marker-trigger {
-  fill: #00ff00;
+  fill: var(--rn-success);
 }
 
 .level-marker-l1,
 .level-marker-l2,
 .level-marker-l3 {
-  fill: #00ffff;
+  fill: var(--rn-accent);
 }
 
 .level-marker-l4,
 .level-marker-l4-end {
-  fill: #888;
+  fill: var(--rn-dim);
 }
 
 /* Key on/off markers */
@@ -146,72 +146,72 @@
 }
 
 .key-on-marker {
-  stroke: #00aa00;
+  stroke: var(--rn-success);
   stroke-dasharray: 2, 2;
 }
 
 .key-off-marker {
-  stroke: #aa6600;
+  stroke: var(--rn-warning);
   stroke-dasharray: 2, 2;
 }
 
 /* Key marker labels */
 .key-marker-label {
-  fill: #888;
+  fill: var(--rn-muted);
+  font-family: var(--rn-font-mono);
   font-size: 8px;
-  font-family: system-ui, -apple-system, sans-serif;
   font-weight: 500;
 }
 
 .key-on-label {
-  fill: #66aa66;
+  fill: var(--rn-success);
 }
 
 .key-off-label {
-  fill: #aa8866;
+  fill: var(--rn-warning);
 }
 
 /* Sustain bracket and label */
 .sustain-bracket {
   fill: none;
-  stroke: #666;
+  stroke: var(--rn-dim);
   stroke-width: 1;
 }
 
 .sustain-label {
-  fill: #888;
+  fill: var(--rn-muted);
+  font-family: var(--rn-font-mono);
   font-size: 7px;
-  font-family: system-ui, -apple-system, sans-serif;
   font-style: italic;
 }
 
 /* Parameter labels (L1-L4, R1-R4) */
 .param-label {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--rn-font-mono);
   font-size: 9px;
   font-weight: 600;
 }
 
 .level-label {
-  fill: #ccc;
+  fill: var(--rn-text);
 }
 
 .rate-label {
-  fill: #888;
+  fill: var(--rn-muted);
 }
 
 /* Title */
 .graph-title {
-  fill: #fff;
-  font-family: system-ui, -apple-system, sans-serif;
+  fill: var(--rn-text);
+  font-family: var(--rn-font-display);
   font-size: 11px;
   font-weight: 600;
 }
 
 /* Axis labels */
 .axis-label {
-  fill: #888;
-  font-family: system-ui, -apple-system, sans-serif;
+  fill: var(--rn-muted);
+  font-family: var(--rn-font-mono);
   font-size: 8px;
 }
 
@@ -225,7 +225,7 @@
 
 /* Tick labels */
 .tick-label {
-  fill: #666;
-  font-family: system-ui, -apple-system, sans-serif;
+  fill: var(--rn-dim);
+  font-family: var(--rn-font-mono);
   font-size: 8px;
 }

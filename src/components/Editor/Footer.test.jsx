@@ -39,11 +39,12 @@ describe("Footer", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer")
   })
 
-  it("renders GitHub icon with correct aria-label", () => {
+  it("renders GitHub icon inside link", () => {
     render(() => <Footer />)
 
-    const icon = screen.getByLabelText("GitHub")
+    const icon = document.querySelector(".footer-link svg")
     expect(icon).toBeInTheDocument()
+    expect(icon).toHaveAttribute("aria-hidden", "true")
   })
 
   it("has correct CSS class for link", () => {
@@ -51,5 +52,31 @@ describe("Footer", () => {
 
     const link = document.querySelector(".footer-link")
     expect(link).toHaveClass("footer-link")
+  })
+
+  it("places GitHub link before ROUGHNOISE brand", () => {
+    render(() => <Footer />)
+
+    const children = document.querySelector(".editor-footer").children
+    expect(children[0]).toHaveClass("footer-link")
+    expect(children[1]).toHaveClass("footer-brand")
+  })
+
+  it("renders ROUGHNOISE brand link", () => {
+    render(() => <Footer />)
+
+    const link = document.querySelector(".footer-brand")
+    expect(link).toBeInTheDocument()
+    expect(link).toHaveAttribute("href", "https://roughnoise.com")
+    expect(link).toHaveAttribute("target", "_blank")
+    expect(link).toHaveAttribute("rel", "noopener noreferrer")
+  })
+
+  it("renders ROUGHNOISE wordmark", () => {
+    render(() => <Footer />)
+
+    const wordmark = screen.getByAltText("ROUGHNOISE")
+    expect(wordmark).toBeInTheDocument()
+    expect(wordmark).toHaveClass("footer-wordmark")
   })
 })

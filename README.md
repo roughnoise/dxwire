@@ -121,7 +121,7 @@ The built files will be in the `dist/` directory.
 
 ### Tech Stack
 
-- **[midiwire](https://github.com/roughnoise/midiwire)** - MIDI device management and DX7 SysEx handling
+- **[MIDIWire](https://github.com/roughnoise/midiwire)** - MIDI device management and DX7 SysEx handling
 - **[SolidJS](https://www.solidjs.com/)** - Simple and performant reactivity for building user interfaces
 - **[Vite](https://vitejs.dev/)** - Next generation frontend tooling
 - **[Biome](https://biomejs.dev/)** - Fast linter and formatter

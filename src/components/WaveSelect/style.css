@@ -8,27 +8,31 @@
 }
 
 .wave-select-title {
-  font-size: 11px;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  color: var(--rn-muted);
+  font-family: var(--rn-font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-align: center;
+  text-transform: uppercase;
 }
 
 .wave-select-display {
   min-width: 60px;
   height: 28px;
-  background: #1a1a1a;
-  border: 1px solid #333;
-  border-radius: 2px;
-  color: #00ffff;
+  padding: 0 6px 0 8px;
+  border: 1px solid var(--rn-border);
+  border-radius: 5px;
+  background: var(--rn-field);
+  color: var(--rn-accent);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6px 0 8px;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .wave-select-value {
@@ -44,23 +48,23 @@
 }
 
 .wave-select-arrow {
-  font-size: 8px;
-  color: #888;
   margin-left: 4px;
+  color: var(--rn-muted);
+  font-size: 8px;
 }
 
 .wave-select-display:hover {
-  border-color: #444;
+  border-color: var(--rn-dim);
 }
 
 .wave-select-display.open {
-  border-color: #00ffff;
+  border-color: var(--rn-accent);
 }
 
 .wave-select-display:focus {
   outline: none;
-  border-color: #00ffff;
-  box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.3);
+  border-color: var(--rn-accent);
+  box-shadow: 0 0 0 2px var(--rn-accent-soft);
 }
 
 .wave-select-dropdown {
@@ -69,38 +73,40 @@
   left: 50%;
   transform: translateX(-50%);
   min-width: 60px;
-  background: #3a3a3a;
-  border: 1px solid #444;
-  border-radius: 2px;
-  z-index: 1000;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
   padding: 4px;
   gap: 2px;
+  border: 1px solid var(--rn-border);
+  border-radius: 8px;
+  background: var(--rn-raised);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
 }
 
 .wave-select-option {
   width: 100%;
   height: 28px;
+  padding: 0 8px;
+  gap: 8px;
+  border-radius: 4px;
+  color: var(--rn-muted);
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background 0.1s ease;
-  color: #ccc;
-  padding: 0 8px;
+  transition:
+    background 0.1s ease,
+    color 0.1s ease;
 }
 
 .wave-select-option:hover {
-  background: #3a3a3a;
-  color: #fff;
+  background: var(--rn-hover);
+  color: var(--rn-text);
 }
 
 .wave-select-option.selected {
-  background: #1a3a3a;
-  color: #00ffff;
+  background: var(--rn-accent-soft);
+  color: var(--rn-accent);
 }
 
 .wave-select-option .waveform-icon {
@@ -119,14 +125,15 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: #333;
-  color: #fff;
   padding: 6px 10px;
-  border-radius: 4px;
+  border: 1px solid var(--rn-border);
+  border-radius: 6px;
+  background: var(--rn-raised);
+  color: var(--rn-text);
   font-size: 11px;
   white-space: nowrap;
   z-index: 1001;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   animation: fadeIn 0.2s ease;
 }
 
@@ -140,7 +147,7 @@
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 4px solid #333;
+  border-top: 4px solid var(--rn-raised);
 }
 
 .wave-select-sm .wave-select-display {

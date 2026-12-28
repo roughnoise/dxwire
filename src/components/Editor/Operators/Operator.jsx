@@ -1,4 +1,4 @@
-import { noteNameToNumber, noteNumberToName } from "midiwire"
+import { noteNameToNumber, noteNumberToName } from "@roughnoise/midiwire"
 import { createMemo } from "solid-js"
 import { CurveSelect } from "@/src/components/CurveSelect"
 import { EnvelopeGraph } from "@/src/components/EnvelopeGraph"

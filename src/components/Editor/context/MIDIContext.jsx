@@ -1,4 +1,4 @@
-import { createMIDIDeviceManager } from "midiwire"
+import { createMIDIDeviceManager } from "@roughnoise/midiwire"
 import { createContext, createSignal, onSettled, useContext } from "solid-js"
 
 const MIDIContext = createContext(null)

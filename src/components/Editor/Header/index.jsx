@@ -1,4 +1,4 @@
-import { DX7Bank, isMIDISupported } from "midiwire"
+import { DX7Bank, isMIDISupported } from "@roughnoise/midiwire"
 import { createEffect, createMemo, createSignal, For, onSettled } from "solid-js"
 import {
   GearIcon,

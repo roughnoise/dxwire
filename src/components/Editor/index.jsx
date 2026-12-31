@@ -9,7 +9,7 @@ import "./style.css"
 export { useVoice } from "./context/VoiceContext.jsx"
 
 /**
- * Footer component with the ROUGHNOISE signature and GitHub link.
+ * Footer component with the RoughNoise signature and GitHub link.
  * @returns {import("solid-js").JSX.Element}
  */
 export function Footer() {
@@ -26,9 +26,9 @@ export function Footer() {
         target="_blank"
         rel="noopener noreferrer"
         class="footer-brand"
-        aria-label="ROUGHNOISE"
+        aria-label="RoughNoise"
       >
-        <img src={roughnoiseWordmark} alt="ROUGHNOISE" class="footer-wordmark" />
+        <img src={roughnoiseWordmark} alt="RoughNoise" class="footer-wordmark" />
       </a>
     </footer>
   )

@@ -54,7 +54,7 @@ describe("Footer", () => {
     expect(link).toHaveClass("footer-link")
   })
 
-  it("places GitHub link before ROUGHNOISE brand", () => {
+  it("places GitHub link before RoughNoise brand", () => {
     render(() => <Footer />)
 
     const children = document.querySelector(".editor-footer").children
@@ -62,7 +62,7 @@ describe("Footer", () => {
     expect(children[1]).toHaveClass("footer-brand")
   })
 
-  it("renders ROUGHNOISE brand link", () => {
+  it("renders RoughNoise brand link", () => {
     render(() => <Footer />)
 
     const link = document.querySelector(".footer-brand")
@@ -72,10 +72,10 @@ describe("Footer", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer")
   })
 
-  it("renders ROUGHNOISE wordmark", () => {
+  it("renders RoughNoise wordmark", () => {
     render(() => <Footer />)
 
-    const wordmark = screen.getByAltText("ROUGHNOISE")
+    const wordmark = screen.getByAltText("RoughNoise")
     expect(wordmark).toBeInTheDocument()
     expect(wordmark).toHaveClass("footer-wordmark")
   })
